@@ -1,0 +1,35 @@
+# Prometheus Configuration for HexStrike AI MCP Server
+
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    cluster: 'hexstrike-ai'
+    environment: 'production'
+
+scrape_configs:
+  - job_name: 'mcp-server'
+    static_configs:
+      - targets: ['mcp-server:9090']
+        labels:
+          service: 'hexstrike-mcp'
+
+  - job_name: 'redis'
+    static_configs:
+      - targets: ['redis:6379']
+        labels:
+          service: 'redis-cache'
+
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+        labels:
+          service: 'prometheus'
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: []
+
+rule_files:
+  # - "alert_rules.yml"

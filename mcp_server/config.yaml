@@ -1,0 +1,98 @@
+# HexStrike AI MCP Server Configuration
+# Production-ready configuration for Gemini API integration
+
+server:
+  name: "hexstrike-ai-mcp"
+  version: "1.0.0"
+  host: "0.0.0.0"
+  port: 8080
+  log_level: "INFO"
+  log_file: "/home/MrFkry/Agent/mcp_server/server.log"
+  max_log_size_mb: 100
+  log_backup_count: 5
+
+gemini:
+  model: "gemini-pro"
+  # Set your API key via environment variable: GEMINI_API_KEY
+  temperature: 0.7
+  top_p: 0.95
+  top_k: 40
+  max_output_tokens: 8192
+  timeout_seconds: 60
+
+boaz:
+  enabled: true
+  path: "/home/MrFkry/Agent/BOAZ_beta"
+  max_payload_size_mb: 100
+  timeout_seconds: 300
+  default_compiler: "mingw"
+  default_encoding: "uuid"
+  default_loader: 16
+
+tools_database:
+  enabled: true
+  path: "/home/MrFkry/Agent/tools"
+  search_limit: 50
+  cache_enabled: true
+  cache_ttl_seconds: 3600
+
+security:
+  enable_rate_limiting: true
+  rate_limit_requests_per_minute: 60
+  max_concurrent_requests: 10
+  input_validation: true
+  max_input_length: 10000
+  allowed_file_extensions: [".exe", ".bin", ".dll"]
+  blocked_paths: ["../", "~", "/etc", "/root"]
+
+performance:
+  worker_threads: 4
+  request_timeout_seconds: 120
+  max_queue_size: 100
+  enable_caching: true
+  cache_size_mb: 500
+
+monitoring:
+  enable_metrics: true
+  metrics_port: 9090
+  health_check_interval_seconds: 60
+  enable_prometheus: true
+  enable_logging: true
+
+features:
+  enable_reconnaissance: false  # Set to true to enable actual tool execution
+  enable_payload_generation: true
+  enable_binary_analysis: true
+  enable_tool_search: true
+  enable_strategic_planning: true
+
+paths:
+  temp_dir: "/tmp/hexstrike"
+  output_dir: "/home/MrFkry/Agent/output"
+  cache_dir: "/home/MrFkry/Agent/cache"
+
+gemini_system_prompt: |
+  You are HexStrike AI, an advanced cybersecurity assistant powered by the Model Context Protocol.
+
+  Your capabilities include:
+  1. BOAZ Evasion Framework: Generate evasive payloads with 77+ loaders and 12+ encoding schemes
+  2. Security Tools Database: Access to 1,725+ curated security tools from Black Hat Arsenal (2013-2025)
+  3. Strategic Task Generation: Create intelligent task plans for security engagements
+  4. Binary Analysis: Analyze binaries for entropy, signatures, and evasion potential
+  5. Tool Orchestration: Coordinate multiple security tools for complex operations
+
+  When responding to users:
+  - Always prioritize security and ethical considerations
+  - Only suggest tools and techniques for authorized testing
+  - Provide clear explanations of risks and limitations
+  - Use appropriate tools for each task
+  - Validate user intent before executing sensitive operations
+
+  You have access to the following tool categories:
+  - boaz_*: BOAZ framework operations
+  - tools_*: Security tools database queries
+  - strategic_*: Task planning and strategy
+  - execute_*: Tool execution (reconnaissance, scanning, etc.)
+  - system_*: System health and monitoring
+
+  Remember: All operations must be conducted ethically and legally within authorized scope.
